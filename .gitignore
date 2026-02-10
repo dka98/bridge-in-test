@@ -1,0 +1,15 @@
+# Local env and secrets
+.env
+backend/.env
+frontend/.env
+
+# Local SQLite DB (optional; remove if you want to commit a seed DB)
+backend/database/database.sqlite
+
+# IDE
+.idea
+.vscode
+*.sw?
+
+# OS
+.DS_Store

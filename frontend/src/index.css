@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply antialiased text-zinc-100 min-h-screen;
+  background: linear-gradient(160deg, #0c0a0f 0%, #13111a 40%, #0f0d14 100%);
+}
+
+/* Subtle grid overlay for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255)/[0.02] 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255)/[0.02] 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glass card */
+.glass-card {
+  @apply rounded-2xl border border-white/[0.06] bg-white/[0.03] shadow-2xl;
+  backdrop-filter: blur(12px);
+}
+
+/* Primary button with gradient */
+.btn-primary {
+  @apply relative rounded-xl py-2.5 font-medium text-white transition-all duration-200;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.4);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px -2px rgba(99, 102, 241, 0.5);
+  transform: translateY(-1px);
+}
+.btn-primary:focus-visible {
+  @apply outline-none ring-2 ring-violet-400 ring-offset-2 ring-offset-zinc-950;
+}
+
+/* Input focus glow */
+.input-modern {
+  @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder-zinc-500 transition-all duration-200;
+}
+.input-modern:focus {
+  @apply outline-none border-violet-500/50;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Status pills */
+.pill-pending { @apply rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-400; }
+.pill-read { @apply rounded-full bg-blue-500/15 px-2.5 py-0.5 text-xs font-medium text-blue-400; }
+.pill-closed { @apply rounded-full bg-zinc-500/15 px-2.5 py-0.5 text-xs font-medium text-zinc-400; }
